@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UBEN Link is coming back soon</title>
+<meta name="description" content="UBEN Link is being redesigned. We will be back soon with a fresh look and new features.">
+<meta name="theme-color" content="#F3EEE6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='180 150 370 465'%3E%3Cg fill='none' stroke='%23B4532A' stroke-width='24' stroke-linecap='round'%3E%3Ccircle cx='268' cy='232' r='53'/%3E%3Ccircle cx='469' cy='232' r='53'/%3E%3Cpath d='M317 470V545A50 50 0 0 1 217 545V345A50 50 0 0 1 317 345V432'/%3E%3Cpath d='M417 460V545A51.5 51.5 0 0 0 520 545V345A51.5 51.5 0 0 0 417 345'/%3E%3C/g%3E%3Cpath d='M217 365C217 410 270 442 330 442C390 442 417 395 417 345' fill='none' stroke='%23E8A93A' stroke-width='24' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3EEE6; --paper:#FBF8F2; --ink:#1C1A16; --mute:#5B5346;
+    --terra:#B4532A; --terra-d:#8F3F1E; --gold:#E8A93A; --forest:#173A33;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; min-height:100vh; display:flex; flex-direction:column;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink); background:var(--cream); overflow-x:hidden; position:relative; isolation:isolate;
+  }
+
+  /* slow liquid background */
+  .blob{position:fixed; z-index:-1; border-radius:50%; filter:blur(60px); opacity:.55; pointer-events:none}
+  .blob.a{width:55vmax;height:55vmax;left:-18vmax;top:-20vmax;background:radial-gradient(circle,rgba(180,83,42,.55),rgba(180,83,42,0) 70%);animation:drift 26s ease-in-out infinite alternate}
+  .blob.b{width:50vmax;height:50vmax;right:-16vmax;top:10vh;background:radial-gradient(circle,rgba(232,169,58,.6),rgba(232,169,58,0) 70%);animation:drift 32s ease-in-out infinite alternate-reverse}
+  .blob.c{width:45vmax;height:45vmax;left:20vw;bottom:-22vmax;background:radial-gradient(circle,rgba(23,58,51,.28),rgba(23,58,51,0) 70%);animation:drift 30s ease-in-out infinite alternate}
+  @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(6vw,4vh,0) scale(1.1)}}
+
+  main{flex:1; display:grid; place-items:center; padding:clamp(20px,5vw,56px) 18px}
+
+  .card{
+    position:relative; overflow:hidden; width:min(560px,100%);
+    padding:clamp(28px,5vw,48px); border-radius:32px; text-align:center;
+    background:linear-gradient(140deg,rgba(255,255,255,.82),rgba(255,255,255,.52));
+    -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 #fff, 0 30px 60px -30px rgba(28,26,22,.38);
+    animation:rise .9s cubic-bezier(.2,.7,.2,1) both .1s;
+  }
+  .card::after{ /* slow specular sheen */
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);
+    background-size:300% 100%; background-position:130% 0; animation:sheen 9s ease-in-out infinite;
+  }
+  @keyframes sheen{0%,40%{background-position:130% 0}100%{background-position:-70% 0}}
+  @keyframes rise{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+
+  /* logo: strokes draw themselves in */
+  .mark{width:112px;height:auto;display:block;margin:0 auto 6px;overflow:visible}
+  .mark g,.mark path,.mark circle{fill:none;stroke:var(--terra);stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+  .mark .hands{stroke:var(--gold)}
+  .mark path,.mark circle{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.6,.1,.2,1) forwards}
+  .mark path:nth-child(1){animation-delay:.25s}
+  .mark path:nth-child(2){animation-delay:.45s}
+  .mark path:nth-child(3){animation-delay:.6s}
+  .mark circle:nth-child(1){animation-delay:.1s}
+  .mark circle:nth-child(2){animation-delay:.15s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  .brand{display:flex; flex-direction:column; align-items:center; gap:2px; margin-bottom:26px}
+  .brand strong{font-family:Fraunces,Georgia,serif; font-weight:600; font-size:1.35rem; letter-spacing:-.01em}
+  .brand span{font-size:.8rem; color:var(--mute)}
+
+  .pill{
+    display:inline-flex; align-items:center; gap:9px; padding:7px 15px; border-radius:999px;
+    background:rgba(180,83,42,.12); color:#7E3A1C; font-weight:700; font-size:.82rem; letter-spacing:.02em;
+    animation:up .7s cubic-bezier(.2,.7,.2,1) both .45s;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--terra);position:relative}
+  .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--terra);opacity:0;animation:ping 1.8s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+
+  h1{
+    margin:18px 0 14px; font-family:Fraunces,Georgia,serif; font-weight:600;
+    font-size:clamp(2.1rem,6.2vw,3.3rem); line-height:1.04; letter-spacing:-.02em;
+  }
+  .lead{margin:0 auto; max-width:440px; color:var(--mute); font-size:clamp(1rem,2.4vw,1.08rem); line-height:1.65}
+
+  .reveal{animation:up .8s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(.55s + var(--d,0s))}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .progress{margin:30px auto 0; max-width:360px}
+  .progress small{display:block; font-size:.8rem; color:var(--mute); margin-bottom:9px; font-weight:600}
+  .bar{position:relative; height:8px; border-radius:999px; background:rgba(28,26,22,.08); overflow:hidden}
+  .bar::after{
+    content:""; position:absolute; top:0; bottom:0; width:40%; border-radius:999px;
+    background:linear-gradient(90deg,var(--gold),var(--terra));
+    animation:shimmer 1.7s ease-in-out infinite;
+  }
+  @keyframes shimmer{0%{left:-40%}100%{left:100%}}
+
+  .contact{margin-top:30px; font-size:.95rem; color:var(--mute); line-height:1.6}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; margin-top:12px; padding:13px 22px; border-radius:16px;
+    background:var(--terra); color:#fff; text-decoration:none; font-weight:700; font-size:.98rem;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 14px 26px -14px rgba(180,83,42,.9);
+    transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{background:var(--terra-d); transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 18px 30px -14px rgba(180,83,42,.95)}
+  .btn:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+  .btn svg{width:18px;height:18px}
+
+  footer{padding:0 18px 26px; text-align:center; font-size:.8rem; color:var(--mute)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important; transition:none!important}
+    .mark path,.mark circle{stroke-dashoffset:0}
+    .card,.pill,.reveal{opacity:1}
+  }
+</style>
+</head>
+<body>
+  <div class="blob a" aria-hidden="true"></div>
+  <div class="blob b" aria-hidden="true"></div>
+  <div class="blob c" aria-hidden="true"></div>
+
+  <main>
+    <section class="card" aria-labelledby="title">
+      <div class="brand">
+        <svg class="mark" viewBox="180 150 370 465" role="img" aria-label="UBEN Link logo">
+          <circle pathLength="1" cx="268" cy="232" r="53"/>
+          <circle pathLength="1" cx="469" cy="232" r="53"/>
+          <path pathLength="1" d="M317 470V545A50 50 0 0 1 217 545V345A50 50 0 0 1 317 345V432"/>
+          <path class="hands" pathLength="1" d="M217 365C217 410 270 442 330 442C390 442 417 395 417 345"/>
+          <path pathLength="1" d="M417 460V545A51.5 51.5 0 0 0 520 545V345A51.5 51.5 0 0 0 417 345"/>
+        </svg>
+        <strong>UBEN Link</strong>
+      </div>
+
+      <span class="pill"><span class="dot" aria-hidden="true"></span>Coming soon</span>
+
+      <h1 id="title" class="reveal" style="--d:.05s">We're redesigning UBEN Link.</h1>
+
+      <p class="lead reveal" style="--d:.15s">We're giving the app a fresh look and new features for students and providers across campus. We'll be back soon. Thank you for your patience.</p>
+
+      <div class="progress reveal" style="--d:.25s" role="status" aria-live="polite">
+        <small>Redesign in progress</small>
+        <div class="bar" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 UBEN Link</footer>
+</body>
+</html>
