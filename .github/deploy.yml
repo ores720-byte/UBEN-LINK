@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the site folder
+        run: |
+          rm -rf _site
+          mkdir _site
+          for item in * .[!.]*; do
+            case "$item" in
+              _site|.git|.github|node_modules) continue ;;
+            esac
+            if [ -e "$item" ]; then cp -r "$item" _site/; fi
+          done
+          # Server-side code and docs are not part of the public site
+          find _site -name '*.ts' -delete
+          find _site -name '*.md' -delete
+          # Stop GitHub from running Jekyll on the site
+          touch _site/.nojekyll
+          if [ ! -f _site/index.html ]; then
+            echo "::error::index.html is missing from the top level of the repository. Put the page you want to publish at the root as index.html."
+            exit 1
+          fi
+          echo "Files that will be published:"
+          ls -la _site
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
